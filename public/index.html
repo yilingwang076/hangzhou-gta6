@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>杭州版 GTA6 · 西湖</title>
+  <link rel="stylesheet" href="/game.css">
+</head>
+<body>
+  <main>
+    <!-- 主菜单动态背景、剧情播放器、下一幕预加载器 -->
+    <video id="idle" src="/idle.mp4" poster="/westlake.png" autoplay muted playsinline loop></video>
+    <video id="film" preload="auto" playsinline src="/duanqiao.mp4" hidden></video>
+    <video id="preload" preload="auto" muted playsinline hidden></video>
+
+    <!-- 主菜单界面 -->
+    <section id="menu">
+      <img class="logo" src="/logo.png" alt="杭州版 GTA6">
+      <aside class="account">
+        <img src="/player.jpg" alt="">
+        <div>
+          Lv.28
+          <hr>
+          <strong>¥ 872,350</strong>
+        </div>
+      </aside>
+      <nav>
+        <button id="start" autofocus>开始游戏</button>
+        <button disabled title="在线模式暂未开放">在线模式</button>
+        <button id="story">故事模式</button>
+        <button id="settings">设置选项</button>
+        <button id="exit">退出游戏</button>
+      </nav>
+      <footer>
+        <span><kbd>A</kbd> 确认　 <kbd>B</kbd> 返回　 <kbd>X</kbd> 选项</span>
+        <span>杭州 · 西湖　│　☁　22°C　│　◷　2026/11/30 19:42</span>
+      </footer>
+    </section>
+
+    <!-- 游戏内四角 HUD（会根据每幕 burnedHud 配置自动防重影隐藏） -->
+    <section id="hud" hidden>
+      <img id="complete" src="/mission-complete.png" alt="任务完成" hidden>
+      <aside class="vitals">
+        <img src="/player.jpg" alt="">
+        <div>
+          <b>黄小白</b>
+          <i></i>
+          <small id="balance">¥ 872,350</small>
+        </div>
+      </aside>
+      <aside class="mission">
+        <div class="stars" aria-label="通缉等级零">☆☆☆☆☆</div>
+        <small>主线任务</small>
+        <b id="objective">劝架拉偏</b>
+      </aside>
+      <div class="radar">
+        <canvas id="map" width="300" height="196" aria-label="西湖示意地图"></canvas>
+        <i></i>
+      </div>
+      <div class="district">
+        <span id="place">杭州 · 断桥</span>
+        <small id="area">西湖区　14:35</small>
+        <button id="home">返回主菜单</button>
+      </div>
+    </section>
+
+    <!-- 剧情分支选项 & 终幕结算面板 -->
+    <div id="choice" class="choice-panel" role="region" aria-label="剧情分支选择" hidden>
+      <div class="choice-head">
+        <div class="choice-meta">
+          <span id="chapter" class="choice-badge"></span>
+          <span id="choiceTip" class="choice-tip">请选择你的行动 · 快捷键 1-4</span>
+        </div>
+        <h2 id="promptTitle" class="choice-title"></h2>
+      </div>
+      <div id="branchList" class="branch-grid" role="group" aria-label="可选剧情分支"></div>
+      <div id="endingActions" class="ending-actions" hidden>
+        <p id="endingText" class="ending-text"></p>
+        <div class="ending-buttons">
+          <button type="button" id="replayStory" class="ending-btn primary">再玩一次（从断桥开始）</button>
+          <button type="button" id="endingHome" class="ending-btn">返回主菜单</button>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+
+    <!-- 弹窗与自动播放兜底按钮 -->
+    <dialog id="exited">
+      <p>已退出游戏</p>
+      <button id="backToMenu">返回主菜单</button>
+    </dialog>
+    <dialog id="options">
+      <h2>设置选项</h2>
+      <label>剧情音量 <input id="volume" type="range" min="0" max="100" value="85"></label>
+      <button id="close">返回</button>
+    </dialog>
+    <button id="resume" hidden>▶　播放剧情</button>
+  </main>
+
+  <script type="module" src="/game.js"></script>
+</body>
+</html>

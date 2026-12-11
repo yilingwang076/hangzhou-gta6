@@ -1,0 +1,13 @@
+{
+  "name": "hangzhou-gta6-web",
+  "version": "1.0.0",
+  "description": "杭州版 GTA6 互动影游前端源码（零依赖，可直接本地运行与二次开发）",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

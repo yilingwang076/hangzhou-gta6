@@ -1,0 +1,657 @@
+/* =========================================================
+   基础布局与通用元素
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101016;
+  color: white;
+  font-family: "PingFang SC", "Microsoft Yahei", sans-serif;
+}
+
+main {
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: center/cover url(/westlake.png);
+}
+
+video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#film {
+  background: #101016;
+}
+
+section {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffd785;
+  outline-offset: 3px;
+}
+
+button,
+nav,
+footer,
+.account,
+.district,
+.mission,
+.vitals {
+  pointer-events: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   主菜单界面（西湖日落标题页）
+   ========================================================= */
+.logo {
+  position: absolute;
+  left: 3.7%;
+  top: 6.9%;
+  width: min(25vw, 45vh);
+}
+
+.account,
+.vitals {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #17151ddd;
+  border: 1px solid #ffffff38;
+  border-radius: 6px;
+  padding: 6px;
+  font-weight: 750;
+}
+
+.account {
+  right: 2.2%;
+  top: 2.6%;
+  min-width: 16.5%;
+  font-size: clamp(14px, 1.45vw, 27px);
+}
+
+.account img {
+  width: min(5.2vw, 9vh);
+  border-radius: 3px;
+}
+
+.account div,
+.vitals div {
+  flex: 1;
+}
+
+.account hr {
+  border: 0;
+  border-bottom: 1px solid #ffffff38;
+  margin: 5px 8px 3px 0;
+}
+
+.account strong {
+  color: #67e952;
+}
+
+nav {
+  position: absolute;
+  top: 40%;
+  left: 3.7%;
+  width: min(30vw, 380px);
+  display: grid;
+  gap: 7px;
+}
+
+nav button {
+  text-align: left;
+  font-weight: 800;
+  font-size: clamp(18px, 2vw, 34px);
+  padding: .2em .65em;
+  background: linear-gradient(95deg, #09090bf2, #121117bf 76%, transparent);
+  border-radius: 3px;
+}
+
+nav button:before {
+  content: '❯';
+  font-size: .72em;
+  margin-right: .8em;
+}
+
+nav button:focus,
+nav button:hover {
+  outline: 0;
+  color: #161315;
+  background: linear-gradient(95deg, #fff, #ffffffdf 76%, transparent);
+}
+
+footer {
+  position: absolute;
+  bottom: 3%;
+  left: 3.7%;
+  right: 2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 650;
+  font-size: clamp(12px, 1.2vw, 22px);
+}
+
+footer span,
+.district {
+  background: linear-gradient(90deg, #141118a8, #14111866);
+  padding: 6px 12px;
+}
+
+kbd {
+  background: white;
+  color: #19171b;
+  border-radius: 20px;
+  padding: 1px 7px;
+}
+
+#idle {
+  filter: saturate(1.13) contrast(1.035);
+}
+
+#menu .logo {
+  width: min(26vw, 47vh);
+  top: 6.8%;
+}
+
+#menu nav {
+  top: 40%;
+  width: clamp(220px, 22vw, 400px);
+  gap: clamp(4px, .72vh, 8px);
+}
+
+#menu nav button {
+  height: clamp(29px, 5.9vh, 62px);
+  padding: 0 .72em;
+  font-size: clamp(16px, 1.65vw, 32px);
+  line-height: 1.12;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #08080be8 68%, #08080b80 88%, transparent);
+}
+
+#menu nav button:before {
+  content: '❯';
+  color: #aaa;
+  font-size: .72em;
+}
+
+#menu nav button:disabled {
+  color: #ddd;
+  cursor: default;
+}
+
+#menu nav button:enabled:is(:focus, :hover) {
+  background: linear-gradient(90deg, #fff 50%, #ffffffdc 76%, transparent);
+  color: #151515;
+}
+
+#menu nav button:enabled:is(:focus, :hover):before {
+  color: #171717;
+}
+
+#menu footer {
+  bottom: 3.6%;
+  font-size: clamp(11px, 1.22vw, 23px);
+}
+
+#menu footer span {
+  background: #17141b9c;
+}
+
+#menu kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45em;
+  height: 1.45em;
+  padding: 0;
+  border-radius: 50%;
+  font: 800 1em/1 sans-serif;
+}
+
+/* =========================================================
+   游戏内四角 HUD & 弹窗
+   ========================================================= */
+.vitals {
+  top: 3%;
+  left: 2%;
+  width: clamp(144px, 16vw, 240px);
+  font-size: clamp(13px, 1.2vw, 20px);
+}
+
+.vitals img {
+  width: 24%;
+  border-radius: 2px;
+}
+
+.vitals i,
+.radar i {
+  display: block;
+  background: linear-gradient(to right, #7bc251 78%, #475443 78%);
+  height: 5px;
+  margin: 4px 0;
+}
+
+.mission,
+.district {
+  position: absolute;
+  right: 2%;
+  text-align: right;
+  text-shadow: 0 1px 3px #000;
+}
+
+.mission {
+  top: 3%;
+  padding: 8px 14px;
+  background: linear-gradient(270deg, #100e13c9, transparent);
+}
+
+.mission small,
+.mission b,
+.district small {
+  display: block;
+}
+
+.mission small {
+  color: #ffd783;
+  font-weight: 700;
+}
+
+.stars {
+  letter-spacing: 3px;
+  font-size: clamp(20px, 2vw, 32px);
+}
+
+.district {
+  bottom: 3%;
+  font-size: clamp(16px, 1.8vw, 32px);
+  font-weight: 800;
+}
+
+.district small,
+.district button {
+  font-size: 12px;
+}
+
+.district button {
+  background: transparent;
+  color: #eee;
+  padding: 5px 0;
+}
+
+.radar {
+  position: absolute;
+  bottom: 3%;
+  left: 2%;
+  width: clamp(100px, 14vw, 230px);
+  border: 3px solid #181a1a;
+  box-shadow: 0 2px 8px #0006;
+}
+
+.radar canvas {
+  display: block;
+  width: 100%;
+}
+
+.radar i {
+  margin: 0;
+  background: linear-gradient(to right, #70c36a 50%, #6bb8df 50%);
+}
+
+dialog {
+  background: #14141be0;
+  border: 1px solid #ffffff40;
+  box-shadow: 0 12px 45px #0006;
+  color: white;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+dialog button,
+#resume {
+  background: #f6d192;
+  color: #211a14;
+  font-weight: 750;
+  padding: .65em 1em;
+  border-radius: 3px;
+}
+
+dialog button {
+  display: block;
+  margin-top: 20px;
+}
+
+p {
+  font-size: 13px;
+  margin: 8px 0 0;
+  color: #ede1ca;
+}
+
+#resume {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 视频内置 HUD 防重影适配 */
+#hud.hud-burned-full :is(.vitals, .mission, .radar) {
+  display: none;
+}
+
+#hud.hud-burned-full .district {
+  background: transparent;
+  bottom: 1.2%;
+  right: 1.6%;
+  padding: 0;
+}
+
+#hud.hud-burned-full .district :is(span, small) {
+  display: none;
+}
+
+#hud.hud-burned-full #home {
+  opacity: 0;
+  width: max(8vw, 96px);
+  height: max(4.4vh, 34px);
+  border-radius: 4px;
+  transition: opacity .15s ease, background .15s ease;
+}
+
+#hud.hud-burned-full #home:is(:hover, :focus-visible) {
+  opacity: 1;
+  background: rgba(14, 13, 20, .88);
+  border: 1px solid rgba(255, 215, 131, .75);
+  padding: 4px 10px;
+  color: #fff;
+}
+
+#hud.hud-burned-map .radar {
+  display: none;
+}
+
+/* 通关横幅 */
+#complete {
+  position: absolute;
+  top: 29%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(54vw, 760px);
+  max-height: 28vh;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .65));
+}
+
+/* =========================================================
+   剧情分支按钮 & 终幕结算卡片
+   ========================================================= */
+@keyframes choiceIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+#choice.choice-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5%;
+  transform: translateX(-50%);
+  width: min(60vw, 1020px);
+  padding: 15px 18px 14px;
+  background: linear-gradient(180deg, rgba(12, 12, 18, .82), rgba(8, 8, 14, .90));
+  border: 1px solid rgba(255, 255, 255, .26);
+  border-top: 2px solid rgba(255, 215, 131, .88);
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .62);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  animation: choiceIn .22s ease-out both;
+}
+
+/* 分支选择模式：去掉外层面板和标题，只悬浮展示 4 个选项按钮 */
+#choice.choice-panel.is-branching {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#choice.choice-panel.is-branching .choice-head {
+  display: none;
+}
+
+.choice-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.choice-badge {
+  color: #ffd783;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.choice-tip {
+  color: rgba(255, 255, 255, .68);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+.choice-title {
+  margin: 5px 0 12px;
+  font-size: clamp(15px, 1.35vw, 20px);
+  line-height: 1.35;
+  font-weight: 750;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .65);
+}
+
+.branch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.15vw, 16px);
+}
+
+.branch-btn {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.15vw, 16px);
+  width: 100%;
+  text-align: left;
+  padding: clamp(15px, 1.35vw, 21px) clamp(18px, 1.65vw, 26px);
+  background: linear-gradient(100deg, rgba(12, 12, 18, .86), rgba(18, 18, 26, .80));
+  border: 1.5px solid rgba(255, 255, 255, .30);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .50);
+  backdrop-filter: blur(10px);
+  color: #f5f5f8;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+
+.branch-btn:is(:hover, :focus-visible) {
+  outline: 0;
+  background: linear-gradient(95deg, #ffffff 0%, rgba(255, 248, 228, .97) 100%);
+  border-color: #ffd783;
+  color: #15141a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .52);
+}
+
+.branch-btn:is(:hover, :focus-visible, .is-picked) .branch-text {
+  color: #15141a;
+}
+
+.branch-btn.is-picked {
+  background: linear-gradient(95deg, #ffd783, #fff2c6);
+  border-color: #fff;
+  color: #15141a;
+  transform: scale(.99);
+}
+
+.branch-key {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 2.5vw, 38px);
+  height: clamp(30px, 2.5vw, 38px);
+  border-radius: 5px;
+  background: rgba(255, 215, 131, .18);
+  border: 1.5px solid rgba(255, 215, 131, .72);
+  color: #ffd783;
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 800;
+}
+
+.branch-btn:is(:hover, :focus-visible, .is-picked) .branch-key {
+  background: #17151d;
+  border-color: #17151d;
+  color: #ffd783;
+}
+
+.branch-text {
+  font-size: clamp(17px, 1.5vw, 23px);
+  line-height: 1.3;
+  font-weight: 750;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ending-actions {
+  padding-top: 2px;
+}
+
+.ending-text {
+  margin: 0 0 13px;
+  font-size: clamp(13px, 1.08vw, 15px);
+  line-height: 1.5;
+  color: #f2ead9;
+}
+
+.ending-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ending-btn {
+  padding: 9px 18px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-weight: 750;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .28);
+  color: #fff;
+  transition: background .14s ease, color .14s ease, transform .12s ease;
+}
+
+.ending-btn:hover {
+  background: rgba(255, 255, 255, .24);
+  transform: translateY(-1px);
+}
+
+.ending-btn.primary {
+  background: linear-gradient(95deg, #ffd783, #ffe9ad);
+  border-color: #fff2cc;
+  color: #17151d;
+}
+
+.ending-btn.primary:hover {
+  background: #fff;
+  color: #17151d;
+}
+
+#choice #status {
+  font-size: 11.5px;
+  color: #f0d6a0;
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+
+#choice #status:empty {
+  display: none;
+}
+
+/* =========================================================
+   窄屏 / 竖屏响应式适配
+   ========================================================= */
+@media (max-width: 760px) {
+  .branch-grid {
+    grid-template-columns: 1fr;
+  }
+  #choice.choice-panel {
+    width: min(92vw, 560px);
+    bottom: 4%;
+  }
+  .choice-tip {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  #menu .logo {
+    width: 53vw;
+    top: 13%;
+  }
+  #menu nav {
+    width: 65vw;
+  }
+  .account img {
+    width: 42px;
+  }
+  footer {
+    align-items: start;
+    gap: 8px;
+    flex-direction: column;
+  }
+  #choice.choice-panel {
+    width: min(92vw, 540px);
+    bottom: 18%;
+  }
+  .radar {
+    width: 25vw;
+  }
+}
